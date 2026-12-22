@@ -149,7 +149,7 @@ export default function SiteFooter() {
             <p className="font-display text-sm tracking-[0.25em] text-gold">GORILLA ECOSYSTEM</p>
             <div className="mt-4">
               <a
-                href="https://gorillasports.ca"
+                href="https://www.gorillasports.ca"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-display text-base tracking-widest text-foreground transition-colors hover:text-gold"

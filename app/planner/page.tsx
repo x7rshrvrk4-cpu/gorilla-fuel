@@ -20,7 +20,7 @@ export default function PlannerPage() {
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground/85">
         Tell us your weekly budget, how many days and meals you are cooking, and how many people you are feeding. We choose
         from {RECIPES.length} Gorilla-scored recipes, aim for the highest Meal Score that fits your budget, share ingredients
-        across meals to cut waste, and build one grocery list. Free, no account, nothing leaves your device.
+        across meals to cut waste, and build one grocery list in shop-floor order that you can print or share. Filter by time, appliances, diet and price level, or import a recipe of your own from a link, text or a photo. Free, no account, plans and imports stay on your device.
       </p>
       <p className="mt-3 text-xs leading-relaxed text-foreground/75">
         Costs are <strong>estimates</strong>. Most prices are Statistics Canada&apos;s average retail prices for Ontario (August 2026,

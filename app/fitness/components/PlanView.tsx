@@ -3,6 +3,7 @@ import { GUARDRAILS, type Plan } from "../lib/plans";
 import MealSection from "./MealSection";
 import MovementSection from "./MovementSection";
 import PlanPersonalizer from "./PlanPersonalizer";
+import TrainPanel from "./TrainPanel";
 
 /**
  * Renders a single plan's TEXT skeleton — header, daily-shape copy, empty
@@ -32,6 +33,9 @@ export default function PlanView({ plan }: { plan: Plan }) {
       </header>
 
       <div className="mt-8 flex flex-col gap-6">
+        {/* ── Train: week strip + guided workout ───────────────────────────── */}
+        <TrainPanel plan={plan} />
+
         {/* ── Your personalized target (reads the calculator's saved stats) ──── */}
         <PlanPersonalizer slug={plan.slug} />
 

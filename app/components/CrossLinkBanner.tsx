@@ -2,7 +2,7 @@ export default function CrossLinkBanner() {
   return (
     <section className="border-t border-line bg-surface">
       <a
-        href="https://gorillasports.ca"
+        href="https://www.gorillasports.ca"
         target="_blank"
         rel="noopener noreferrer"
         className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-12 text-center transition-colors hover:bg-surface-2"

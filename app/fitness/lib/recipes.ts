@@ -11,6 +11,7 @@
 // Data only. No UI, no React.
 
 import { PANTRY_BY_ID } from "./pantryLibrary";
+import { GLOBAL_RECIPES } from "./recipesGlobal";
 
 export type RecipeMealType = "breakfast" | "lunch" | "dinner" | "snack" | "dessert";
 export type RecipeGoal = "lean" | "build" | "maintain";
@@ -52,7 +53,7 @@ const core = (pantryId: string, qty: string): RecipeIngredient => ({ pantryId, n
 const have = (pantryId: string, qty: string): RecipeIngredient => ({ pantryId, name: PANTRY_BY_ID[pantryId]?.name ?? pantryId, qty });
 const extra = (name: string, qty: string): RecipeIngredient => ({ pantryId: null, name, qty });
 
-export const RECIPES: Recipe[] = [
+const BASE_RECIPES: Recipe[] = [
   // ───────────────────────── BREAKFAST ─────────────────────────
   {
     id: "overnight-oats-berries",
@@ -2764,6 +2765,10 @@ export const RECIPES: Recipe[] = [
     gorillaNote: "Collagen adds protein, but it is not a complete protein on its own, so the Greek yogurt does the heavy lifting here.",
   },
 ];
+
+// Spec-built recipes (macros computed from costed grams) — see recipesGlobal.ts.
+export const RECIPES: Recipe[] = [...BASE_RECIPES, ...GLOBAL_RECIPES];
+
 
 export const RECIPE_BY_ID: Record<string, Recipe> = Object.fromEntries(RECIPES.map((r) => [r.id, r]));
 

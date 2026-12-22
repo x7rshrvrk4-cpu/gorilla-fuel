@@ -63,11 +63,13 @@ export default function WashingSection() {
         <section className="flex flex-col gap-2">
           <h2 className="font-display text-xs uppercase tracking-[0.15em] text-gold">What washing can&apos;t do</h2>
           <p>
-            Some residues sit inside the fruit, not on it. In a 2017 lab study on apples, a baking soda soak removed about
-            80% of one fungicide (thiabendazole) in 12 minutes and about 96% of an insecticide (phosmet) in 15 minutes,
-            but roughly 20% of the fungicide and 4.4% of the insecticide had soaked into the apple and could not be
-            washed away (<A href={LINKS.yang}>Yang et al., J Agric Food Chem 2017</A>). One lab, one fruit, two chemicals
-            applied on purpose: treat it as an illustration, not a rule for every food.
+            Some residues get into the fruit, not just onto it. In a 2017 lab study on apples, a baking soda soak removed
+            about 80% of one fungicide (thiabendazole) in 12 minutes and about 96% of an insecticide (phosmet) in 15
+            minutes. The researchers also measured how much of each had penetrated the apple: roughly 20% of the
+            fungicide, which can move into the fruit, and 4.4% of the insecticide, which mostly stays on the surface
+            (<A href={LINKS.yang}>Yang et al., J Agric Food Chem 2017</A>). Those penetration figures describe where the
+            chemicals went; they are not a separate measure of what washing can or cannot remove. One lab, one fruit, two
+            chemicals applied on purpose: treat it as an illustration, not a rule for every food.
           </p>
           <p>
             A 2026 review of 47 lab studies found median reductions of about 30% for a tap-water rinse, 34% for a tap-water

@@ -7,6 +7,15 @@ import { PlannerReel } from "./PlannerReel";
 import { SmoothieReel } from "./SmoothieReel";
 import { WineReel } from "./WineReel";
 import { WinePourReel } from "./WinePourReel";
+import { ProduceReel } from "./ProduceReel";
+import { WashReel, WASH_FRAMES } from "./WashReel";
+import { HaloReel, HALO_FRAMES } from "./HaloReel";
+import { HolidayReel, HOLIDAY_FRAMES } from "./HolidayReel";
+import { HolidayBoardReel, HOLIDAY_BOARD_FRAMES } from "./HolidayBoardReel";
+import { HolidayWineReel, HolidayFoodReel, HOLIDAY_SCORED_FRAMES } from "./HolidayScoredReel";
+import { BirthdayReel } from "./BirthdayReel";
+import { PickedReel, PICKED_FRAMES } from "./PickedReel";
+import { FitnessReel, FITNESS_FRAMES } from "./FitnessReel";
 import { reelSchema } from "./schema";
 import { pickReel, CATALOG_BY_ID } from "./catalog";
 
@@ -86,6 +95,86 @@ export const RemotionRoot: React.FC = () => {
         id="WineReel"
         component={WineReel}
         durationInFrames={360}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ProduceReel"
+        component={ProduceReel}
+        durationInFrames={96 * 4 + 120 * 2}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="WashReel"
+        component={WashReel}
+        durationInFrames={WASH_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HaloReel"
+        component={HaloReel}
+        durationInFrames={HALO_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HolidayReel"
+        component={HolidayReel}
+        durationInFrames={HOLIDAY_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HolidayBoardReel"
+        component={HolidayBoardReel}
+        durationInFrames={HOLIDAY_BOARD_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HolidayWineReel"
+        component={HolidayWineReel}
+        durationInFrames={HOLIDAY_SCORED_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HolidayFoodReel"
+        component={HolidayFoodReel}
+        durationInFrames={HOLIDAY_SCORED_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="BirthdayReel"
+        component={BirthdayReel}
+        durationInFrames={90 * 2 + 120}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PickedReel"
+        component={PickedReel}
+        durationInFrames={PICKED_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="FitnessReel"
+        component={FitnessReel}
+        durationInFrames={FITNESS_FRAMES}
         fps={FPS}
         width={1080}
         height={1920}

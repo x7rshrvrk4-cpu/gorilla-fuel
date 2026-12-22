@@ -8307,9 +8307,12 @@ const ALCOHOL_PRODUCTS_RAW: AlcoholRankingProduct[] = [
     beerStyle: "Light Lager",
     brand: "DAB (Dortmunder Actien)",
     name: "DAB Ultimate Light 500ml",
+    barcodes: ["4053400207155"],
     abv: 4,
-    caloriesPerCan: 145,
-    carbsPerCan: 10,
+    // Can label (photographed in store, 2026-12): "130 calories, 3 g carbs per 1 can (500 mL)", 4.0% alc./vol.
+    // Barcode read from the can: 4 053400 207155. Sugar is not printed on the can; 0 is carried over unverified.
+    caloriesPerCan: 130,
+    carbsPerCan: 3,
     sugarPerCan: 0,
     servingMl: 500,
     knownAdditives: [],
@@ -15007,6 +15010,35 @@ const ALCOHOL_PRODUCTS_RAW: AlcoholRankingProduct[] = [
     nutritionEstimated: true,
     ontarioVQA: true,
     vqaAppellation: "Twenty Mile Bench, Niagara",
+  },
+  // Cantina Zaccagnini Tralcetto Pinot Grigio (the "twig wine"). Bottle photographed in store, 2026-12:
+  // 750 mL, 12.5% alc./vol., 2025 vintage, Terre d'Abruzzo IGT, "Contains: Sulphites", barcode 8 028938 090452.
+  // Residual sugar 6 g/L is the LCBO's published figure for LCBO #527622 (which lists 12.6% ABV; the
+  // bottle says 12.5%, used here). Calories/sugar per 148 mL pour use the same formula as the LCBO
+  // catalogue rows (ethanol energy + sugar x 4), so the score matches what the catalogue shows.
+  {
+    id: "zaccagnini-tralcetto-pinot-grigio",
+    category: "Wines",
+    wineSubcategory: "White",
+    varietal: "Pinot Grigio",
+    region: "IGP (IGT), Terre d'Abruzzo, Italy",
+    brand: "Zaccagnini",
+    name: "Zaccagnini Tralcetto Pinot Grigio",
+    barcodes: ["8028938090452"],
+    lcboNumber: "527622",
+    bottleSizeMl: 750,
+    abv: 12.5,
+    sugarGPerL: 6,
+    caloriesPerCan: 106,
+    carbsPerCan: 0.9,
+    sugarPerCan: 0.9,
+    servingMl: 148,
+    knownAdditives: ["Sulphites (E220)"],
+    additiveCount: 1,
+    gorillaPour: 3,
+    market: "CA",
+    availability: "LCBO",
+    confidence: "verified",
   },
   // LCBO-sourced wine batch (verified headliners + partials) — kept in wines.ts
   // to avoid bloating this file; spread in here so all consumers get them.

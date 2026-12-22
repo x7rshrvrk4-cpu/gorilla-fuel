@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FitnessClient from "./FitnessClient";
+import TodayCard from "./components/TodayCard";
 
 export const metadata: Metadata = {
   title: "Fitness Calculator — Gorilla Fuel",
@@ -20,6 +21,8 @@ export default function FitnessPage() {
         <span className="text-gold">+</span> to open the actual tool. Every number is an estimate from your own inputs,
         and nothing leaves your device.
       </p>
+
+      <TodayCard />
 
       <FitnessClient />
     </div>

@@ -497,8 +497,8 @@ const AVOID_SEEDS: Seed[] = [
     brand: "Quaker",
     barcode: "0055577102202",
     category: "avoid",
-    worstIngredient: "Palm oil plus 18g sugar",
-    blurb: "Marketed as a healthy granola since the 1970s. Palm oil second ingredient. 18g sugar per serving. The oats are in there somewhere but they are not doing the heavy lifting.",
+    worstIngredient: "23g sugar per cup",
+    blurb: "One cup (100 g) of the Canadian Original has 23 g of sugar and 11 g of saturated fat, and the front of the box carries Health Canada's high in saturated fat symbol. Sugars are the third ingredient, after oats and whole wheat, and coconut oil and vegetable oil follow. The oats are in there, but they share the box.",
     betterAlternative: "Kind Dark Chocolate Nuts and Sea Salt — score 71",
   },
   {
@@ -517,8 +517,8 @@ const AVOID_SEEDS: Seed[] = [
     brand: "Coca-Cola",
     barcode: "0786162110013",
     category: "avoid",
-    worstIngredient: "Crystalline fructose",
-    blurb: "32g of sugar per bottle marketed as healthy hydration with added vitamins. The vitamins do not cancel out the sugar.",
+    worstIngredient: "Cane sugar (32g per bottle)",
+    blurb: "The regular Canadian Vitamin Water, sold as nutrient enhanced water, has 32 g of sugar in a 591 mL bottle (130 calories in the XXX flavour), from cane sugar. The added vitamins do not cancel out the sugar. Zero Sugar versions exist and are a different product.",
     betterAlternative: "Bubly Sparkling Water — score 82",
   },
   {
@@ -527,8 +527,8 @@ const AVOID_SEEDS: Seed[] = [
     brand: "Danone",
     barcode: "0038000014833",
     category: "avoid",
-    worstIngredient: "Modified corn starch plus 16g sugar",
-    blurb: "16g sugar per serving. Artificial strawberry flavour. The probiotic marketing does not change what the ingredient list says.",
+    worstIngredient: "Sugar (18g per serving)",
+    blurb: "18 g of sugar per 3/4 cup (175 g) serving. Sugar is the third ingredient, after skim milk and ultrafiltered milk, and modified corn starch is in the list too. The flavour is listed as natural, and the colour comes from black carrot juice and annatto. The probiotics are real, and so is the sugar.",
     betterAlternative: "Liberté Greek Yogurt Plain — score 91",
   },
   {

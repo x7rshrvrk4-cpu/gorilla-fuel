@@ -1515,6 +1515,26 @@ function stripImplausibleSodium(n: Nutriments): Nutriments {
   return copy as Nutriments;
 }
 
+/** Final-score ceiling for rows whose nutrition values are physically impossible. */
+export const IMPLAUSIBLE_DATA_CEILING = 45;
+
+/**
+ * True when per-100g values cannot physically exist: any macro/fibre >100 g,
+ * energy >930 kcal (pure fat is ~900), salt >100 g (sodium >40 g), or
+ * protein+carbs+fat >130 g. Seasoning-level salt (25–100 g) is NOT flagged.
+ */
+export function hasImplausibleNutrition(n: Nutriments | null | undefined): boolean {
+  if (!n) return false;
+  const rec = n as Record<string, number | undefined>;
+  const v = (k: string): number | undefined => (typeof rec[k] === "number" && Number.isFinite(rec[k]) ? rec[k] : undefined);
+  for (const k of ["proteins_100g", "carbohydrates_100g", "fat_100g", "sugars_100g", "saturated-fat_100g", "fiber_100g"]) {
+    if ((v(k) ?? 0) > 100) return true;
+  }
+  if ((v("energy-kcal_100g") ?? 0) > 930) return true;
+  if ((v("salt_100g") ?? 0) > 100 || (v("sodium_100g") ?? 0) > 40) return true;
+  return (v("proteins_100g") ?? 0) + (v("carbohydrates_100g") ?? 0) + (v("fat_100g") ?? 0) > 130;
+}
+
 export function scoreNutrition(
   n: Nutriments,
   context?: ScoringContext
@@ -2309,6 +2329,16 @@ export function computeScore(
     finalScore = Math.min(finalScore, 55);
   }
 
+  // ── Physically-impossible nutrition data → UNVERIFIED ceiling ─────────────
+  // Rows whose per-100g figures cannot exist (a macro >100 g, >930 kcal, salt >100 g)
+  // are OFF entry errors. Dropping the bad field to "missing" inflated scores, so
+  // instead cap the final score at an unverified ceiling. Ceiling-only: it never
+  // raises a score, and it lives in the scorer so a rescore can't undo it.
+  const implausibleNutrition = hasImplausibleNutrition(nutriments);
+  if (implausibleNutrition) {
+    finalScore = Math.min(finalScore, IMPLAUSIBLE_DATA_CEILING);
+  }
+
   // Plain water: drop the condiment/NOVA-4 nutrition flags (they no longer apply
   // once it's scored on the water path) and add a clear water positive.
   const flags = plainWater
@@ -2317,6 +2347,9 @@ export function computeScore(
       )
     : [...nutrition.flags];
   const positives = [...nutrition.positives];
+  if (implausibleNutrition) {
+    flags.push("Nutrition data unverified — the recorded values are physically impossible (a data-entry error), so the score is capped until the label is checked.");
+  }
   if (plainWater) {
     positives.push(
       "Plain water — zero calories, sugar, and sodium, with no harmful ingredients. The healthiest beverage baseline."

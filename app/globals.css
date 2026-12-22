@@ -431,3 +431,13 @@ header a[href="/"] .text-gold:not(.keep-dark *) { color: var(--gold); }
     radial-gradient(ellipse at 50% 0%, rgba(240, 205, 90, 0.25), transparent 60%),
     linear-gradient(180deg, var(--background) 0%, var(--surface) 100%);
 }
+
+/* ── Print: ink-on-paper, whatever theme is on screen; hide site chrome ── */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --background: #ffffff; --surface: #ffffff; --surface-2: #ffffff; --foreground: #14120c;
+    --gold: #6b5400; --gold-dim: #6b5400; --muted: #3b382d; --line: #cfc8ae; --ink: #14120c;
+  }
+  header, footer, nav { display: none !important; }
+  body { background: #fff !important; }
+}

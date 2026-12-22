@@ -170,6 +170,7 @@ export default function FitnessClient() {
       </StepBox>
 
       {/* 2 · PICK YOUR PLAN ─────────────────────────────────────────────────── */}
+      <div id="plans" className="scroll-mt-20" />
       <StepBox
         n={2}
         title="Pick Your Plan"
