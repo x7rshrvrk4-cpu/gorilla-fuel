@@ -1,0 +1,95 @@
+[
+ {
+  "barcode": "08041902",
+  "product_name": "zeszyt",
+  "brand": "ekipa",
+  "categories": null,
+  "labels_tags": null,
+  "ingredients_text": null,
+  "nutrition_data": {
+   "salt_100g": 0,
+   "fiber_100g": 0,
+   "sugars_100g": 3,
+   "proteins_100g": 100000,
+   "energy-kcal_100g": 2,
+   "saturated-fat_100g": 0
+  },
+  "nova_group": null,
+  "serving_size": "olej palmowy",
+  "gorilla_score": 45,
+  "score_grade": "Moderate",
+  "is_curated": false
+ },
+ {
+  "barcode": "0060383164201",
+  "product_name": "cheese twist",
+  "brand": null,
+  "categories": null,
+  "labels_tags": null,
+  "ingredients_text": "cornmeal, canola and/or corn and/or mid-oleic sunflower oil, seasoning [corn maltodextrin, modified milk ingredients, salt, cheddar cheese solids, potassium chloride, spice extracts, natural flavour, disodium nosinate and disodium guanylate, sodium phosphate, fruit and vegetable extracts (radish, black currant, apple), citric acid, high oleic sunflower oil, silicon dioxide]. da",
+  "nutrition_data": {
+   "fiber_100g": 100,
+   "sugars_100g": 300,
+   "proteins_100g": 200,
+   "energy-kcal_100g": 26000,
+   "saturated-fat_100g": 150
+  },
+  "nova_group": 4,
+  "serving_size": null,
+  "gorilla_score": 19,
+  "score_grade": "Poor",
+  "is_curated": false
+ },
+ {
+  "barcode": "0060383860479",
+  "product_name": "Peanut Butter",
+  "brand": "Blue Menu",
+  "categories": "[\"en:plant-based-foods-and-beverages\",\"en:plant-based-foods\",\"en:legumes-and-their-products\",\"en:legumes\",\"en:spreads\",\"en:nuts-and-their-products\",\"en:plant-based-spreads\",\"en:nuts\",\"en:oilseed-purees\",\"en:legume-butters\",\"en:peanut-butters\",\"en:nut-butters\",\"en:peanuts\"]",
+  "labels_tags": [
+   "en:low-or-no-salt",
+   "en:kosher",
+   "en:no-artificial-flavors",
+   "en:no-preservatives",
+   "en:cor-kosher",
+   "en:low-saturated-fat",
+   "en:no-added-salt",
+   "en:no-added-sugar",
+   "en:no-colorings"
+  ],
+  "ingredients_text": "100% dry roasted peanuts. May contain: Tree nuts",
+  "nutrition_data": {
+   "salt_100g": 0,
+   "fiber_100g": 44.4444444444445,
+   "sugars_100g": 44.4444444444445,
+   "proteins_100g": 177.777777777778,
+   "energy-kcal_100g": 666.666666666667,
+   "saturated-fat_100g": 66.6666666666667
+  },
+  "nova_group": 1,
+  "serving_size": "1 portion (15 g)",
+  "gorilla_score": 31,
+  "score_grade": "Poor",
+  "is_curated": false
+ },
+ {
+  "barcode": "0699097755865",
+  "product_name": "FUEL GRASS-FED WHEY PROTEIN VANILLA ICE CREAM",
+  "brand": "PERFECT SPORTS",
+  "categories": null,
+  "labels_tags": null,
+  "ingredients_text": null,
+  "nutrition_data": {
+   "salt_100g": 0.359375,
+   "fiber_100g": 6.25,
+   "sugars_100g": 6.25,
+   "proteins_100g": 150,
+   "energy-kcal_100g": 875,
+   "saturated-fat_100g": 18.75
+  },
+  "nova_group": null,
+  "serving_size": "1 scoop (40 g)",
+  "gorilla_score": 45,
+  "score_grade": "Moderate",
+  "is_curated": false
+ }
+]
