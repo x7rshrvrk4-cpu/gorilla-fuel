@@ -69,7 +69,17 @@ async function main() {
   });
   out.sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
   const withUpc = out.filter((r) => r.items.some((i) => i.upcs.length)).length;
+  console.log(`parsed ${out.length} recalls (${withUpc} list at least one UPC) | fetched ${fetched}, reused ${reused}, failed ${failed}`);
+  // Safety guards: a changed page layout or a partial outage must never overwrite good data.
+  if (failed > Math.max(5, food.length * 0.05)) throw new Error(`too many failed notice pages (${failed}); keeping existing file`);
+  if (prev.recalls.length && out.length < prev.recalls.length * 0.5) throw new Error(`only ${out.length} recalls vs ${prev.recalls.length} before; keeping existing file`);
+  if (fetched > 0) {
+    const withItems = out.filter((r) => r.items.length).length;
+    if (withItems < out.length * 0.7) throw new Error(`only ${withItems}/${out.length} notices parsed an affected-products table; page layout may have changed`);
+  }
+  // Unchanged data: leave the file (and its date) alone so no empty commit / redeploy happens.
+  if (JSON.stringify(prev.recalls) === JSON.stringify(out)) { console.log("no change"); return; }
   writeFileSync(OUT, JSON.stringify({ source: "Government of Canada Recalls and Safety Alerts (CFIA), Open Government Licence - Canada", generated: new Date().toISOString().slice(0, 10), recalls: out }, null, 0));
-  console.log(`wrote ${out.length} recalls (${withUpc} list at least one UPC) | fetched ${fetched}, reused ${reused}, failed ${failed}`);
+  console.log("wrote " + OUT);
 }
 main();

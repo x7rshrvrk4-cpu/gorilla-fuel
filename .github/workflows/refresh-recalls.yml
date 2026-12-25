@@ -1,0 +1,41 @@
+name: Refresh recall data
+
+# Weekly: re-read CFIA food recall notices (UPCs and lot codes) into app/lib/data/recallsCA.json.
+# If the data changed, commit it to main; Vercel's GitHub integration redeploys on that push.
+# The script refuses to write if pages fail or the layout changed (see scripts/refresh-recalls-ca.mjs).
+on:
+  schedule:
+    - cron: "0 12 * * 1" # Mondays 12:00 UTC (7 am Toronto in winter, 8 am in summer)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-recalls
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh recall notices
+        run: node scripts/refresh-recalls-ca.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- app/lib/data/recallsCA.json; then
+            echo "No change in recall data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/lib/data/recallsCA.json
+          git commit -m "recalls: weekly refresh of CFIA notices"
+          git push origin main
