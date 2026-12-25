@@ -45,7 +45,8 @@ const SOURCES: { name: string; description: string; badge?: string; href?: strin
   { name: "Examine.com Research Database", description: "Curated, citation-backed summaries of what each common supplement ingredient does, its evidence strength, dose range, and safety considerations." },
   { name: "PubMed / National Library of Medicine", description: "Peer-reviewed research — the most recent indexed papers on each detected additive." },
   { name: "Health Canada Natural Health Products Database", description: "Licensing, NPN verification, and ingredient status for supplements." },
-  { name: "Open FDA Enforcement Database", description: "Active recalls and enforcement actions checked on every scan." },
+  { name: "Open FDA Enforcement Database", description: "US enforcement reports whose description lists the scanned barcode." },
+  { name: "Government of Canada Recalls and Safety Alerts (CFIA)", description: "Canadian food recall notices; shown only when a notice lists the scanned barcode." },
   { name: "IARC Monographs Programme", description: "The WHO's cancer research arm — carcinogenicity classifications." },
   { name: "WHO / FAO JECFA Food Additive Evaluations", description: "Joint expert committee evaluations behind global additive standards." },
   { name: "EFSA ANS Panel Opinions", description: "The European Food Safety Authority's additive re-evaluations." },
@@ -367,8 +368,8 @@ export default function MethodologyPage() {
           </ul>
           <p>
             On every individual scan, we also pull the two most recent peer-reviewed papers on
-            each detected additive from PubMed in real time, check Open FDA for active recalls on
-            that specific product or brand, and — for supplements — verify Health Canada NPN
+            each detected additive from PubMed in real time, check official recall notices (CFIA in
+            Canada, Open FDA in the US) for the exact barcode you scanned, and — for supplements — verify Health Canada NPN
             licensing on the spot.
           </p>
         </div>

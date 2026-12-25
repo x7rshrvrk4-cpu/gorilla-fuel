@@ -69,7 +69,7 @@ export default function ProductResultCard({ product, result, alternatives, alter
 
   return (
     <div className="gorilla-card animate-rise overflow-hidden rounded-sm">
-      <RecallBanner brand={product.brands} productName={product.product_name} />
+      <RecallBanner barcode={product.code} brand={product.brands} />
 
       {/* HEADER */}
       <div className="flex flex-col gap-6 border-b border-line p-6 sm:flex-row sm:items-center sm:p-8">

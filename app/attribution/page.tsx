@@ -23,7 +23,6 @@ const UNVERIFIED_SOURCES: { name: string; note: string }[] = [
   { name: "Open Drug Facts", note: "Open Food Facts sister database (OTC medications). Same project as Open Food Facts and likely ODbL, but not separately verified here." },
   { name: "PubMed / National Library of Medicine", note: "Peer-reviewed research citations." },
   { name: "Health Canada — Natural Health Products Database", note: "Government of Canada data." },
-  { name: "Open FDA — Enforcement / recalls", note: "U.S. Food & Drug Administration data." },
   { name: "IARC Monographs", note: "International Agency for Research on Cancer references." },
   { name: "WHO Food Additives Database", note: "World Health Organization references." },
   { name: "Labdoor Testing Database", note: "Third-party purity benchmarks." },
@@ -77,6 +76,45 @@ export default function AttributionPage() {
             ingredient lists, nutrition facts, additive tags, and processing
             (NOVA) group data used to compute Gorilla scores for food, drink, and
             supplement barcodes.
+          </p>
+        </section>
+
+        {/* ── Recall data — licences verified at the source's own pages (2026-12-24) ── */}
+        <section className="mt-10 rounded-sm border border-gold/30 bg-surface p-6">
+          <h2 className="font-display text-sm uppercase tracking-[0.25em] text-gold">
+            Recall notices
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground">
+            Contains information licensed under the{" "}
+            <a
+              href="https://open.canada.ca/en/open-government-licence-canada"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkCls}
+            >
+              Open Government Licence – Canada
+            </a>
+            .
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            Canadian food recall notices come from the Canadian Food Inspection Agency, published
+            through the Government of Canada{" "}
+            <a
+              href="https://recalls-rappels.canada.ca/en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkCls}
+            >
+              Recalls and Safety Alerts
+            </a>
+            . We show a notice only when it lists the exact barcode you scanned, and we copy the
+            agency&apos;s wording and codes unchanged. The Government of Canada provides this
+            information &quot;as is&quot; and does not endorse Gorilla Fuel. U.S. enforcement
+            reports come from{" "}
+            <a href="https://open.fda.gov/license/" target="_blank" rel="noopener noreferrer" className={linkCls}>
+              openFDA
+            </a>
+            , which publishes them as public domain (CC0 1.0). Recalls never change a Gorilla score.
           </p>
         </section>
 
