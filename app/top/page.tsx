@@ -4,7 +4,7 @@ import { getTopOverall } from "../lib/topProducts";
 import TopProductCard from "../components/TopProductCard";
 
 export const metadata: Metadata = {
-  title: "Top Scored — Gorilla Fuel",
+  title: "Highest-Scoring Foods in Canada, Ranked — Gorilla Fuel",
   description:
     "The highest-scoring products in the Gorilla Fuel database — the same honest scores the scanner returns, ranked best first.",
   alternates: { canonical: "/top" },

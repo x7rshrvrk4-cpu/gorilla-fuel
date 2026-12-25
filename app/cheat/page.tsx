@@ -4,7 +4,7 @@ import { INTEL_CHEAT } from "../intel/lib/products";
 import { getCuratedPicks } from "../intel/lib/curatedPicks";
 
 export const metadata: Metadata = {
-  title: "Gorilla Cheat List — Gorilla Fuel",
+  title: "The Cleanest Version of Every Craving — Gorilla Fuel",
   description:
     "Imperfect but acceptable — the cleanest version of every craving. Same scores the scanner returns.",
 };

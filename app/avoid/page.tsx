@@ -4,7 +4,7 @@ import { INTEL_AVOID } from "../intel/lib/products";
 import { getCuratedPicks } from "../intel/lib/curatedPicks";
 
 export const metadata: Metadata = {
-  title: "Stay Away — Gorilla Fuel",
+  title: "Lowest-Scoring Everyday Foods in Canada — Gorilla Fuel",
   description:
     "Synthetic dyes, sugar loads and ultra-processing — with a better alternative for every product. Same scores the scanner returns.",
 };

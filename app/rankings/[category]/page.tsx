@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import RankingsClient from "../RankingsClient";
+import JsonLd, { breadcrumbLd } from "../../components/JsonLd";
 import type { Category } from "../lib/products";
 
 /** URL slug → rankings category tab. */
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const cat = CATEGORY_SLUGS[category];
   if (!cat) return {};
   return {
-    title: `${cat} Rankings — Gorilla Fuel`,
+    title: `${cat} Rankings in Canada — Gorilla Fuel`,
     description: `Independent ${cat.toLowerCase()} rankings for Canada — purity, third-party testing, and value. Scores can't be bought.`,
     alternates: { canonical: `/rankings/${category}` },
   };
@@ -41,8 +42,11 @@ export default async function RankingsCategoryPage({ params }: { params: Promise
   const cat = CATEGORY_SLUGS[category];
   if (!cat) notFound();
   return (
-    <Suspense>
-      <RankingsClient initialCategory={cat} />
-    </Suspense>
+    <>
+      <JsonLd data={breadcrumbLd([["Home", "/"], ["Supplement rankings", "/rankings"], [cat, `/rankings/${category}`]])} />
+      <Suspense>
+        <RankingsClient initialCategory={cat} />
+      </Suspense>
+    </>
   );
 }

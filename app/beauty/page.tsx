@@ -4,7 +4,7 @@ import CrossLinkBanner from "../components/CrossLinkBanner";
 import { amazonUrl } from "../intel/lib/products";
 
 export const metadata: Metadata = {
-  title: "Beauty & Personal Care Scanner — Gorilla Fuel",
+  title: "Beauty & Skincare Ingredient Checker — Gorilla Fuel",
   description:
     "Scan any shampoo, moisturizer, makeup, sunscreen or personal care product for an instant ingredient check — parabens, sulphates, endocrine disruptors and more.",
 };

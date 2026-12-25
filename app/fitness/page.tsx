@@ -3,9 +3,9 @@ import FitnessClient from "./FitnessClient";
 import TodayCard from "./components/TodayCard";
 
 export const metadata: Metadata = {
-  title: "Fitness Calculator — Gorilla Fuel",
+  title: "Free Workout Plans & Calorie Calculator — Gorilla Fuel",
   description:
-    "Free BMR → TDEE → goal → macro calculator (Mifflin-St Jeor). Get your daily calorie and protein targets, then scan products to hit them — and see the cleanest scored protein powders.",
+    "Free workout plans with a guided workout player and journal, plus a BMR → TDEE → macro calculator (Mifflin-St Jeor) for your daily calorie and protein targets. No sign-up.",
   alternates: { canonical: "/fitness" },
 };
 

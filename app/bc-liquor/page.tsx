@@ -15,7 +15,7 @@ import { matchedCuratedBeer } from "./bcBeerMatches";
 import type { AlcoholRankingProduct } from "../alcohol/lib/products";
 
 export const metadata: Metadata = {
-  title: "BC Liquor Catalogue — Gorilla Fuel",
+  title: "BC Liquor Catalogue: 8,000+ Wines, Beers & Spirits — Gorilla Fuel",
   description:
     "Browse the British Columbia Liquor Distribution Branch (BCLDB) product list — 8,000+ wines, spirits, beers and coolers with ABV, price and origin. Filter by BC-made, wine style, craft-beer tier, sweetness and country. BC availability — separate from the Ontario rankings.",
   alternates: { canonical: "/bc-liquor" },

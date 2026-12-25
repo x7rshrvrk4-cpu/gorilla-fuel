@@ -8,7 +8,7 @@ const STATIC_PATHS = [
   "", "about", "methodology", "attribution",
   "alcohol", "bc-liquor", "rankings", "rankings/alcohol",
   "approved", "approved/list", "avoid", "cheat", "top", "explore", "search", "scan",
-  "beauty", "caffeine", "energy", "kids", "kids-snacks", "fitness", "fitness/recipes", "planner", "smoothies", "smoothies/produce", "holistic", "glutenfree",
+  "recalls", "beauty", "caffeine", "energy", "kids", "kids-snacks", "fitness", "fitness/recipes", "planner", "smoothies", "smoothies/produce", "holistic", "glutenfree",
 ];
 
 // Dynamic params mirrored from their route files:
@@ -22,10 +22,13 @@ const RANKING_CATEGORIES = [
 const GLUTENFREE_TABS = ["alcohol", "breads", "pasta", "flours", "snacks", "cereals"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // lastModified is only sent for pages whose content really rotates (home picks, top list, recalls).
+  // Stamping every URL "now" on every build teaches Google to ignore the field.
   const now = new Date();
+  const ROTATING = new Set(["", "top", "recalls"]);
   const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]): MetadataRoute.Sitemap[number] => ({
     url: path ? `${BASE}/${path}` : BASE,
-    lastModified: now,
+    ...(ROTATING.has(path) ? { lastModified: now } : {}),
     changeFrequency,
     priority,
   });

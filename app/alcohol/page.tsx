@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import AlcoholClient from "./AlcoholClient";
 
 export const metadata: Metadata = {
-  title: "Ontario Beer, Wine & Seltzer Rankings — Gorilla Fuel",
+  title: "Healthiest Beer, Wine & Seltzer in Ontario, Scored — Gorilla Fuel",
   description:
     "Rankings and nutrition data for 500+ beers, ciders and seltzers and 14,000+ searchable wines available in Ontario at the LCBO, The Beer Store and grocery wine shops. Gorilla Score every drink before you buy.",
   alternates: { canonical: "/alcohol" },

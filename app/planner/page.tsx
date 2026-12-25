@@ -4,7 +4,7 @@ import PlannerClient from "./PlannerClient";
 import { RECIPES } from "../fitness/lib/recipes";
 
 export const metadata: Metadata = {
-  title: "Budget Meal Planner — Gorilla Fuel",
+  title: "Budget Meal Planner: Healthy Meals & Grocery List — Gorilla Fuel",
   description:
     "Enter your weekly grocery budget, how many days and meals you are cooking, and how many people you are feeding. We pick healthy, Gorilla-scored recipes that fit the budget and build one grocery list with estimated costs from Statistics Canada Ontario prices.",
   alternates: { canonical: "/planner" },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CaffeineClient from "./CaffeineClient";
 
 export const metadata: Metadata = {
-  title: "Caffeine Half-Life Calculator — Gorilla Fuel",
+  title: "Caffeine Half-Life Calculator: When It Wears Off — Gorilla Fuel",
   description:
     "Free caffeine half-life calculator — log your drinks, set your half-life, and see a decay curve with the time your caffeine drops below the sleep threshold. Uses Gorilla Fuel's verified Canadian energy-drink caffeine data.",
   alternates: { canonical: "/caffeine" },

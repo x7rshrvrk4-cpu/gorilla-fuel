@@ -3,7 +3,7 @@ import CrossLinkBanner from "../components/CrossLinkBanner";
 import GlutenFreeClient from "./GlutenFreeClient";
 
 export const metadata: Metadata = {
-  title: "Gluten Free Guide — Gorilla Fuel",
+  title: "Gluten Free Guide: Food & Alcohol in Canada — Gorilla Fuel",
   description:
     "The honest guide to gluten free alcohol and food in Canada. What is truly safe for celiac disease and what is just marketing.",
   alternates: { canonical: "/glutenfree" },

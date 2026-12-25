@@ -4,7 +4,7 @@ import { INTEL_APPROVED } from "../intel/lib/products";
 import { getCuratedPicks } from "../intel/lib/curatedPicks";
 
 export const metadata: Metadata = {
-  title: "Gorilla Approved — Gorilla Fuel",
+  title: "Gorilla Approved: The Cleanest Snacks in Canada",
   description:
     "The snacks that earn their place. Short ingredient lists, clean sourcing, real nutrition — all scored by the same algorithm the scanner uses.",
   alternates: { canonical: "/approved" },

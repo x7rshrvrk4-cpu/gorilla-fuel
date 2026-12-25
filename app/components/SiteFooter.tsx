@@ -29,6 +29,7 @@ const GORILLA_INTEL = [
 const INFO = [
   { href: "/methodology", label: "Methodology" },
   { href: "/about",        label: "About" },
+  { href: "/recalls",      label: "Food Recalls" },
   { href: "/attribution",  label: "Attribution" },
   { href: "/about#privacy", label: "Privacy Policy" },
   { href: "/terms",         label: "Terms of Use" },

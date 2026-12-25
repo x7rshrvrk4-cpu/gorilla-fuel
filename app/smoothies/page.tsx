@@ -5,7 +5,7 @@ import { DRINKS } from "./lib/drinkData";
 import { PRODUCE } from "./lib/produceData";
 
 export const metadata: Metadata = {
-  title: "Smoothies & Juices — Gorilla Fuel",
+  title: "Healthy Smoothie & Juice Recipes with Nutrition — Gorilla Fuel",
   description:
     "37 smoothie and juice recipes with honest numbers: calories, protein, sugar and fibre per serving, a sugar flag on every drink, what the research actually supports, and medication cautions. Nutrients from Health Canada's Canadian Nutrient File.",
   alternates: { canonical: "/smoothies" },

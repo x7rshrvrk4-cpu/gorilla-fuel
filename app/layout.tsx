@@ -13,6 +13,7 @@ import Navigation from "./components/Navigation";
 import SiteFooter from "./components/SiteFooter";
 import BackButton from "./components/BackButton";
 import BackToTop from "./components/BackToTop";
+import JsonLd from "./components/JsonLd";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -40,8 +41,14 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gorillafuel.ca"),
-  title: "Gorilla Fuel — Scan It. Score It. Know It.",
+  title: "Gorilla Fuel — Scan Any Barcode, Get a Health Score (Canada)",
   description,
+  // Search Console / Bing Webmaster ownership tags. Set GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION
+  // in the Vercel project env; nothing is rendered while they are unset.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   icons: {
     icon: "/gorilla-fuel-icon.png",
     apple: "/gorilla-fuel-icon.png",
@@ -83,6 +90,29 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-body">
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Gorilla Fuel",
+              url: "https://www.gorillafuel.ca",
+              inLanguage: "en-CA",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: "https://www.gorillafuel.ca/search?q={search_term_string}" },
+                "query-input": "required name=search_term_string",
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Gorilla Fuel",
+              url: "https://www.gorillafuel.ca",
+              logo: "https://www.gorillafuel.ca/gorilla-fuel-icon.png",
+            },
+          ]}
+        />
         <Navigation />
         <div className="flex-1 flex flex-col">{children}</div>
         <SiteFooter />
